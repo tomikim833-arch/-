@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMarket — Тіркелу және Кіру</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: #f6f7fb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .auth-header {
+            background: #ffffff;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eef0f5;
+        }
+        .auth-logo {
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            color: #111827;
+        }
+        .auth-logo span {
+            color: #5b46f6;
+        }
+        .auth-wrapper {
+            max-width: 440px;
+            margin: 40px auto;
+            background: var(--card-bg, #ffffff);
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border, #e5e7eb);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: #f3f4f6;
+            padding: 4px;
+            border-radius: 10px;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            color: #374151;
+            transition: 0.2s;
+        }
+        .auth-tab.active {
+            background: #5b46f6;
+            color: #ffffff;
+        }
+        .bonus-banner {
+            background-color: #05a66b;
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .bonus-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #374151;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border, #d1d5db);
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #5b46f6;
+        }
+        .row-group {
+            display: flex;
+            gap: 12px;
+        }
+        .row-group .form-group {
+            flex: 1;
+        }
+        .error-msg {
+            color: #ef4444;
+            font-size: 12px;
+            display: block;
+            margin-top: 4px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: #5b46f6;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background: #4834d4;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="auth-header">
+        <a href="index.html" class="auth-logo">Mini<span>Market</span></a>
+        <a href="index.html" style="text-decoration: none; color: #374151; font-weight: 500;">Басты бет</a>
+    </header>
+
+    <div class="auth-wrapper">
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tabReg">Тіркелу</button>
+            <button type="button" class="auth-tab" id="tabLogin">Кіру</button>
+        </div>
+
+        <!-- Форма регистрации -->
+        <form id="registerForm">
+            <div class="bonus-banner">
+                <span>Студенттік сәлемдесу бонусы</span>
+                <span class="bonus-badge">+250 Coins</span>
+            </div>
+
+            <div class="form-group">
+                <label for="regFullName">Аты-жөні</label>
+                <input type="text" id="regFullName" placeholder="Айдос Нұрланов" required>
+                <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">METU поштасы</label>
+                <input type="email" id="regEmail" placeholder="student@metu.edu.kz" required>
+                <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="row-group">
+                <div class="form-group">
+                    <label for="regMajor">Мамандық</label>
+                    <select id="regMajor">
+                        <option value="Информатика">Информатика</option>
+                        <option value="Экономика">Экономика</option>
+                        <option value="Менеджмент">Менеджмент</option>
+                        <option value="Инженерия">Инженерия</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="regCourse">Курс</label>
+                    <select id="regCourse">
+                        <option value="1-курс">1-курс</option>
+                        <option value="2-курс">2-курс</option>
+                        <option value="3-курс">3-курс</option>
+                        <option value="4-курс">4-курс</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Құпия сөз</label>
+                <input type="password" id="regPassword" placeholder="Кемінде 6 таңба" required>
+                <span class="error-msg" id="passError"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Тіркелу</button>
+        </form>
+
+        <!-- Форма входа -->
+        <form id="loginForm" style="display: none;">
+            <div class="form-group">
+                <label for="loginEmail">METU поштасы</label>
+                <input type="email" id="loginEmail" placeholder="student@metu.edu.kz" required>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Құпия сөз</label>
+                <input type="password" id="loginPassword" placeholder="Құпия сөзді енгізіңіз" required>
+                <span class="error-msg" id="loginError"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Кіру</button>
+        </form>
+    </div>
+
+    <script>
+        // Переключение вкладок Тіркелу / Кіру
+        const tabReg = document.getElementById('tabReg');
+        const tabLogin = document.getElementById('tabLogin');
+        const regForm = document.getElementById('registerForm');
+        const logForm = document.getElementById('loginForm');
+
+        tabReg.addEventListener('click', () => {
+            tabReg.classList.add('active');
+            tabLogin.classList.remove('active');
+            regForm.style.display = 'block';
+            logForm.style.display = 'none';
+        });
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('active');
+            tabReg.classList.remove('active');
+            logForm.style.display = 'block';
+            regForm.style.display = 'none';
+        });
+    </script>
+    <script src="css/js/auth.js"></script>
+</body>
+</html>
