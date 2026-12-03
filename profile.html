@@ -95,10 +95,90 @@
             font-size: 13px;
             font-weight: 500;
             cursor: pointer;
+            display: none;
         }
         .btn-logout:hover {
             border-color: #ef4444;
             color: #ef4444;
+        }
+
+        /* Login Gate Card */
+        .login-gate-wrapper {
+            max-width: 420px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+        .login-gate-wrapper h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+        .login-gate-wrapper p.subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 14px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .error-text {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 6px;
+            min-height: 16px;
+        }
+        .btn-login-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .btn-login-submit:hover {
+            background: var(--primary-hover);
+        }
+        .login-footer-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .login-footer-link a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Profile Content */
+        #profileContent {
+            display: none;
         }
 
         /* Profile Top Header */
@@ -354,129 +434,157 @@
     </header>
 
     <main class="container">
-        <!-- Profile Dashboard Header -->
-        <section class="profile-dashboard">
-            <div class="profile-user-info">
-                <div class="avatar-large">👨‍🎓</div>
+        <!-- Форма входа по почте и паролю (показывается, если пользователь не вошёл) -->
+        <section class="login-gate-wrapper" id="loginGateSection">
+            <h2>Аккаунтқа кіру</h2>
+            <p class="subtitle">METU поштасы мен құпия сөзді енгізіңіз</p>
+
+            <form id="profileLoginForm">
+                <div class="form-group">
+                    <label for="gateEmail">METU поштасы</label>
+                    <input type="email" id="gateEmail" placeholder="student@metu.edu.kz" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gatePassword">Құпия сөз</label>
+                    <input type="password" id="gatePassword" placeholder="Құпия сөзді енгізіңіз" required>
+                    <div class="error-text" id="gateError"></div>
+                </div>
+
+                <button type="submit" class="btn-login-submit">Кіру</button>
+            </form>
+
+            <div class="login-footer-link">
+                Аккаунтыңыз жоқ па? <a href="register.html">Тіркелу</a>
+            </div>
+        </section>
+
+        <!-- Содержимое личного кабинета (показывается после входа) -->
+        <div id="profileContent">
+            <!-- Profile Dashboard Header -->
+            <section class="profile-dashboard">
+                <div class="profile-user-info">
+                    <div class="avatar-large">👨‍🎓</div>
+                    <div>
+                        <h2 id="profileName">Айдос Нұрланов</h2>
+                        <p class="text-muted" id="profileMeta">Информатика мамандығы, 3-курс • METU</p>
+                        <span class="verified-badge" id="profileEmail">✓ @metu.edu.kz арқылы расталған</span>
+                        <div class="rating-box">Рейтинг: ⭐⭐⭐⭐⭐ (5.0 / 12 пікір)</div>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <span id="myAdsCount">1</span>
+                        <p>Белсенді тауарлар</p>
+                    </div>
+                    <div class="stat-box">
+                        <span>280,000 ₸</span>
+                        <p>Тапқан қаржы</p>
+                    </div>
+                    <div class="stat-box">
+                        <span id="favsCountDisplay">2</span>
+                        <p>Таңдаулылар</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Coins Banner -->
+            <div class="coins-banner">
                 <div>
-                    <h2 id="profileName">Айдос Нұрланов</h2>
-                    <p class="text-muted" id="profileMeta">Информатика мамандығы, 3-курс • METU</p>
-                    <span class="verified-badge" id="profileEmail">✓ @metu.edu.kz арқылы расталған</span>
-                    <div class="rating-box">Рейтинг: ⭐⭐⭐⭐⭐ (5.0 / 12 пікір)</div>
+                    <h3>🪙 METU Campus Бонустары</h3>
+                    <p>Маркетплейс арқылы жасалған әрбір сәтті сауда үшін cashback мен кампус ішілік ұпайлар жинаңыз.</p>
                 </div>
+                <div class="coins-amount" id="profileCoins">250 Coins</div>
             </div>
-            <div class="profile-stats">
-                <div class="stat-box">
-                    <span id="myAdsCount">1</span>
-                    <p>Белсенді тауарлар</p>
-                </div>
-                <div class="stat-box">
-                    <span>280,000 ₸</span>
-                    <p>Тапқан қаржы</p>
-                </div>
-                <div class="stat-box">
-                    <span id="favsCountDisplay">2</span>
-                    <p>Таңдаулылар</p>
-                </div>
-            </div>
-        </section>
 
-        <!-- Coins Banner -->
-        <div class="coins-banner">
-            <div>
-                <h3>🪙 METU Campus Бонустары</h3>
-                <p>Маркетплейс арқылы жасалған әрбір сәтті сауда үшін cashback мен кампус ішілік ұпайлар жинаңыз.</p>
-            </div>
-            <div class="coins-amount" id="profileCoins">250 Coins</div>
+            <!-- Navigation Tabs -->
+            <section class="profile-content-section">
+                <div class="tabs-header">
+                    <button type="button" class="tab-btn active" data-tab="myAds">Менің хабарландыруларым</button>
+                    <button type="button" class="tab-btn" data-tab="favorites">Сақталғандар</button>
+                    <button type="button" class="tab-btn" data-tab="chats">💬 Чаттар (2)</button>
+                    <button type="button" class="tab-btn" data-tab="reviews">Пікірлер</button>
+                </div>
+
+                <!-- Tab 1: Менің хабарландыруларым -->
+                <div class="tab-pane active" id="myAdsPane">
+                    <div class="product-grid" id="myAdsGrid">
+                        <div style="background:var(--card-bg); border:1px solid var(--border); padding:15px; border-radius:12px;">
+                            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80" style="width:100%; height:140px; object-fit:cover; border-radius:8px;">
+                            <h4 style="margin:10px 0 5px 0;">Apple MacBook Air M1</h4>
+                            <p style="color:var(--primary); font-weight:700;">280 000 ₸</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Сақталғандар (Таңдаулылар) -->
+                <div class="tab-pane" id="favoritesPane">
+                    <div class="product-grid" id="favoritesGrid">
+                        <div style="background:var(--card-bg); border:1px solid var(--border); padding:15px; border-radius:12px;">
+                            <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&q=80" style="width:100%; height:140px; object-fit:cover; border-radius:8px;">
+                            <h4 style="margin:10px 0 5px 0;">METU Оверсайз Худи</h4>
+                            <p style="color:var(--primary); font-weight:700;">7 500 ₸</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Чаттар -->
+                <div class="tab-pane" id="chatsPane">
+                    <div class="chats-list">
+                        <div class="chat-card" onclick="alert('Арман Б. Сәлеметсіз бе! MacBook әлі сатылымда ма?')">
+                            <div>
+                                <h4>Арман Б. (№1 Жатақхана)</h4>
+                                <p>«Сәлеметсіз бе! MacBook әлі сатылымда ма? Кешке көре аламын ба?»</p>
+                            </div>
+                            <span class="unread-badge">Жаңа 1</span>
+                        </div>
+                        <div class="chat-card" onclick="alert('Диана К. Бағасын аздап түсіре аласыз ба?')">
+                            <div>
+                                <h4>Диана К. (Бас корпус)</h4>
+                                <p>«Худидің бағасын аздап түсіре аласыз ба?»</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Пікірлер -->
+                <div class="tab-pane" id="reviewsPane">
+                    <div class="reviews-list">
+                        <div class="review-card">
+                            <strong>Арман Б. (METU Студенті) — ⭐⭐⭐⭐⭐</strong>
+                            <p>«Ноутбукты өте жақсы күйде алдым, қорабы мен зарядтағышы түгел. Рахмет!»</p>
+                        </div>
+                        <div class="review-card">
+                            <strong>Диана К. — ⭐⭐⭐⭐⭐</strong>
+                            <p>«Тез келісіп, жатақханаға әкеліп берді. Сапасы тамаша.»</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- База данныхтағы тіркелген қолданушылар тізімі -->
+            <section class="db-users-section">
+                <h3>👥 Базада тіркелген аккаунттар (<span id="dbUsersCount">0</span>)</h3>
+                <div style="overflow-x: auto;">
+                    <table class="db-table">
+                        <thead>
+                            <tr>
+                                <th>Аты-жөні</th>
+                                <th>METU поштасы</th>
+                                <th>Мамандық</th>
+                                <th>Курс</th>
+                                <th>Coins</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dbUsersList">
+                            <tr>
+                                <td colspan="5" style="color: var(--text-muted);">Жүктелуде...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </div>
-
-        <!-- Navigation Tabs -->
-        <section class="profile-content-section">
-            <div class="tabs-header">
-                <button type="button" class="tab-btn active" data-tab="myAds">Менің хабарландыруларым</button>
-                <button type="button" class="tab-btn" data-tab="favorites">Сақталғандар</button>
-                <button type="button" class="tab-btn" data-tab="chats">💬 Чаттар (2)</button>
-                <button type="button" class="tab-btn" data-tab="reviews">Пікірлер</button>
-            </div>
-
-            <!-- Tab 1: Менің хабарландыруларым -->
-            <div class="tab-pane active" id="myAdsPane">
-                <div class="product-grid" id="myAdsGrid">
-                    <div style="background:var(--card-bg); border:1px solid var(--border); padding:15px; border-radius:12px;">
-                        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80" style="width:100%; height:140px; object-fit:cover; border-radius:8px;">
-                        <h4 style="margin:10px 0 5px 0;">Apple MacBook Air M1</h4>
-                        <p style="color:var(--primary); font-weight:700;">280 000 ₸</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tab 2: Сақталғандар (Таңдаулылар) -->
-            <div class="tab-pane" id="favoritesPane">
-                <div class="product-grid" id="favoritesGrid">
-                    <div style="background:var(--card-bg); border:1px solid var(--border); padding:15px; border-radius:12px;">
-                        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&q=80" style="width:100%; height:140px; object-fit:cover; border-radius:8px;">
-                        <h4 style="margin:10px 0 5px 0;">METU Оверсайз Худи</h4>
-                        <p style="color:var(--primary); font-weight:700;">7 500 ₸</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tab 3: Чаттар -->
-            <div class="tab-pane" id="chatsPane">
-                <div class="chats-list">
-                    <div class="chat-card" onclick="alert('Арман Б. Сәлеметсіз бе! MacBook әлі сатылымда ма?')">
-                        <div>
-                            <h4>Арман Б. (№1 Жатақхана)</h4>
-                            <p>«Сәлеметсіз бе! MacBook әлі сатылымда ма? Кешке көре аламын ба?»</p>
-                        </div>
-                        <span class="unread-badge">Жаңа 1</span>
-                    </div>
-                    <div class="chat-card" onclick="alert('Диана К. Бағасын аздап түсіре аласыз ба?')">
-                        <div>
-                            <h4>Диана К. (Бас корпус)</h4>
-                            <p>«Худидің бағасын аздап түсіре аласыз ба?»</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tab 4: Пікірлер -->
-            <div class="tab-pane" id="reviewsPane">
-                <div class="reviews-list">
-                    <div class="review-card">
-                        <strong>Арман Б. (METU Студенті) — ⭐⭐⭐⭐⭐</strong>
-                        <p>«Ноутбукты өте жақсы күйде алдым, қорабы мен зарядтағышы түгел. Рахмет!»</p>
-                    </div>
-                    <div class="review-card">
-                        <strong>Диана К. — ⭐⭐⭐⭐⭐</strong>
-                        <p>«Тез келісіп, жатақханаға әкеліп берді. Сапасы тамаша.»</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- База данныхтағы тіркелген қолданушылар тізімі -->
-        <section class="db-users-section">
-            <h3>👥 Базада тіркелген аккаунттар (<span id="dbUsersCount">0</span>)</h3>
-            <div style="overflow-x: auto;">
-                <table class="db-table">
-                    <thead>
-                        <tr>
-                            <th>Аты-жөні</th>
-                            <th>METU поштасы</th>
-                            <th>Мамандық</th>
-                            <th>Курс</th>
-                            <th>Coins</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dbUsersList">
-                        <tr>
-                            <td colspan="5" style="color: var(--text-muted);">Жүктелуде...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
     </main>
 
     <footer class="footer">
@@ -491,44 +599,33 @@
         const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';
         const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        document.addEventListener('DOMContentLoaded', async () => {
-            // 1. Табтарды ауыстыру
-            const tabButtons = document.querySelectorAll('.tab-btn');
-            const tabPanes = document.querySelectorAll('.tab-pane');
+        const loginGateSection = document.getElementById('loginGateSection');
+        const profileContent = document.getElementById('profileContent');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const profileLoginForm = document.getElementById('profileLoginForm');
 
-            tabButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    tabButtons.forEach(btn => btn.classList.remove('active'));
-                    tabPanes.forEach(pane => pane.classList.remove('active'));
-                    button.classList.add('active');
+        function renderUserProfile(user) {
+            document.getElementById('profileName').textContent = user.fullName;
+            document.getElementById('profileMeta').textContent = `${user.major} мамандығы, ${user.course} • METU`;
+            document.getElementById('profileEmail').textContent = `✓ ${user.email} арқылы расталған`;
+            document.getElementById('profileCoins').textContent = `${Number(user.coins || 0).toLocaleString()} Coins`;
 
-                    const tabName = button.getAttribute('data-tab');
-                    const targetPane = document.getElementById(tabName + 'Pane');
-                    if (targetPane) targetPane.classList.add('active');
-                });
-            });
+            loginGateSection.style.display = 'none';
+            profileContent.style.display = 'block';
+            logoutBtn.style.display = 'inline-block';
+        }
 
-            // 2. Ағымдағы қолданушыны тексеру және профильге шығару
-            const currentUser = JSON.parse(localStorage.getItem('minimarket_current_user'));
-            if (!currentUser) {
-                window.location.href = 'register.html';
-                return;
-            }
+        function showLoginGate() {
+            localStorage.removeItem('minimarket_current_user');
+            loginGateSection.style.display = 'block';
+            profileContent.style.display = 'none';
+            logoutBtn.style.display = 'none';
+        }
 
-            document.getElementById('profileName').textContent = currentUser.fullName;
-            document.getElementById('profileMeta').textContent = `${currentUser.major} мамандығы, ${currentUser.course} • METU`;
-            document.getElementById('profileEmail').textContent = `✓ ${currentUser.email} арқылы расталған`;
-            document.getElementById('profileCoins').textContent = `${Number(currentUser.coins || 0).toLocaleString()} Coins`;
-
-            // 3. Шығу батырмасы
-            document.getElementById('logoutBtn').addEventListener('click', () => {
-                localStorage.removeItem('minimarket_current_user');
-                window.location.href = 'register.html';
-            });
-
-            // 4. База данныхтан барлық тіркелген аккаунттарды жүктеу
+        async function loadRegisteredUsers() {
             const tbody = document.getElementById('dbUsersList');
             const countEl = document.getElementById('dbUsersCount');
+            if (!tbody) return;
 
             const { data: users, error } = await db
                 .from('users')
@@ -556,6 +653,72 @@
                     <td style="font-weight: 700; color: var(--primary);">${Number(u.coins || 0).toLocaleString()} Coins</td>
                 </tr>
             `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Табтарды ауыстыру
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabPanes.forEach(pane => pane.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const tabName = button.getAttribute('data-tab');
+                    const targetPane = document.getElementById(tabName + 'Pane');
+                    if (targetPane) targetPane.classList.add('active');
+                });
+            });
+
+            // Вход по почте и паролю
+            profileLoginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('gateEmail').value.trim().toLowerCase();
+                const password = document.getElementById('gatePassword').value;
+                const gateError = document.getElementById('gateError');
+                gateError.textContent = '';
+
+                const { data: foundUser, error } = await db
+                    .from('users')
+                    .select('*')
+                    .eq('email', email)
+                    .eq('password', password)
+                    .maybeSingle();
+
+                if (error || !foundUser) {
+                    gateError.textContent = 'Пошта немесе құпия сөз қате!';
+                    return;
+                }
+
+                const sessionUser = {
+                    id: foundUser.id,
+                    fullName: foundUser.full_name,
+                    email: foundUser.email,
+                    major: foundUser.major,
+                    course: foundUser.course,
+                    coins: foundUser.coins
+                };
+
+                localStorage.setItem('minimarket_current_user', JSON.stringify(sessionUser));
+                renderUserProfile(sessionUser);
+                await loadRegisteredUsers();
+            });
+
+            // Выход
+            logoutBtn.addEventListener('click', () => {
+                showLoginGate();
+            });
+
+            // Проверка текущей сессии
+            const savedUser = JSON.parse(localStorage.getItem('minimarket_current_user'));
+            if (savedUser) {
+                renderUserProfile(savedUser);
+                await loadRegisteredUsers();
+            } else {
+                showLoginGate();
+            }
         });
     </script>
 </body>
