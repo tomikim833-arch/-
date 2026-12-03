@@ -6,6 +6,7 @@
     <title>Жеке кабинет — MiniMarket METU</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --bg-color: #f8fafc;
@@ -300,6 +301,34 @@
             margin-top: 6px;
         }
 
+        .db-users-section {
+            margin-top: 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .db-users-section h3 {
+            margin-bottom: 14px;
+            font-size: 17px;
+        }
+        .db-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .db-table th {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            color: var(--text-muted);
+        }
+        .db-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
         .footer {
             margin-top: auto;
             background-color: var(--card-bg);
@@ -358,7 +387,7 @@
                 <h3>🪙 METU Campus Бонустары</h3>
                 <p>Маркетплейс арқылы жасалған әрбір сәтті сауда үшін cashback мен кампус ішілік ұпайлар жинаңыз.</p>
             </div>
-            <div class="coins-amount" id="profileCoins">1,250 Coins</div>
+            <div class="coins-amount" id="profileCoins">250 Coins</div>
         </div>
 
         <!-- Navigation Tabs -->
@@ -425,6 +454,29 @@
                 </div>
             </div>
         </section>
+
+        <!-- База данныхтағы тіркелген қолданушылар тізімі -->
+        <section class="db-users-section">
+            <h3>👥 Базада тіркелген аккаунттар (<span id="dbUsersCount">0</span>)</h3>
+            <div style="overflow-x: auto;">
+                <table class="db-table">
+                    <thead>
+                        <tr>
+                            <th>Аты-жөні</th>
+                            <th>METU поштасы</th>
+                            <th>Мамандық</th>
+                            <th>Курс</th>
+                            <th>Coins</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dbUsersList">
+                        <tr>
+                            <td colspan="5" style="color: var(--text-muted);">Жүктелуде...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
     <footer class="footer">
@@ -433,9 +485,14 @@
         </div>
     </footer>
 
-    <!-- Табтарды ауыстыруға арналған скрипт -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        // Supabase кілттері (осы екі жерге Supabase-тен алған өз кілттеріңді қой)
+        const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+        const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';
+        const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // 1. Табтарды ауыстыру
             const tabButtons = document.querySelectorAll('.tab-btn');
             const tabPanes = document.querySelectorAll('.tab-pane');
 
@@ -443,46 +500,62 @@
                 button.addEventListener('click', () => {
                     tabButtons.forEach(btn => btn.classList.remove('active'));
                     tabPanes.forEach(pane => pane.classList.remove('active'));
-
                     button.classList.add('active');
 
                     const tabName = button.getAttribute('data-tab');
                     const targetPane = document.getElementById(tabName + 'Pane');
-                    if (targetPane) {
-                        targetPane.classList.add('active');
-                    }
+                    if (targetPane) targetPane.classList.add('active');
                 });
             });
-        });
-    </script>
 
-    <!-- Тіркелген қолданушы деректері және Шығу батырмасы -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
+            // 2. Ағымдағы қолданушыны тексеру және профильге шығару
             const currentUser = JSON.parse(localStorage.getItem('minimarket_current_user'));
-
             if (!currentUser) {
                 window.location.href = 'register.html';
                 return;
             }
 
-            const profileName = document.getElementById('profileName');
-            const profileMeta = document.getElementById('profileMeta');
-            const profileEmail = document.getElementById('profileEmail');
-            const profileCoins = document.getElementById('profileCoins');
+            document.getElementById('profileName').textContent = currentUser.fullName;
+            document.getElementById('profileMeta').textContent = `${currentUser.major} мамандығы, ${currentUser.course} • METU`;
+            document.getElementById('profileEmail').textContent = `✓ ${currentUser.email} арқылы расталған`;
+            document.getElementById('profileCoins').textContent = `${Number(currentUser.coins || 0).toLocaleString()} Coins`;
 
-            if (profileName) profileName.textContent = currentUser.fullName;
-            if (profileMeta) profileMeta.textContent = `${currentUser.major} мамандығы, ${currentUser.course} • METU`;
-            if (profileEmail) profileEmail.textContent = `✓ ${currentUser.email} арқылы расталған`;
-            if (profileCoins) profileCoins.textContent = `${Number(currentUser.coins || 0).toLocaleString()} Coins`;
+            // 3. Шығу батырмасы
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                localStorage.removeItem('minimarket_current_user');
+                window.location.href = 'register.html';
+            });
 
-            const logoutBtn = document.getElementById('logoutBtn');
-            if (logoutBtn) {
-                logoutBtn.addEventListener('click', () => {
-                    localStorage.removeItem('minimarket_current_user');
-                    window.location.href = 'register.html';
-                });
+            // 4. База данныхтан барлық тіркелген аккаунттарды жүктеу
+            const tbody = document.getElementById('dbUsersList');
+            const countEl = document.getElementById('dbUsersCount');
+
+            const { data: users, error } = await db
+                .from('users')
+                .select('id, full_name, email, major, course, coins')
+                .order('id', { ascending: false });
+
+            if (error) {
+                tbody.innerHTML = `<tr><td colspan="5" style="color: #ef4444;">Қате: ${error.message}</td></tr>`;
+                return;
             }
+
+            countEl.textContent = users.length;
+
+            if (!users || users.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="color: var(--text-muted);">Әзірге тіркелген аккаунттар жоқ.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = users.map(u => `
+                <tr>
+                    <td style="font-weight: 600;">${u.full_name}</td>
+                    <td style="color: #10b981;">${u.email}</td>
+                    <td>${u.major}</td>
+                    <td>${u.course}</td>
+                    <td style="font-weight: 700; color: var(--primary);">${Number(u.coins || 0).toLocaleString()} Coins</td>
+                </tr>
+            `).join('');
         });
     </script>
 </body>
