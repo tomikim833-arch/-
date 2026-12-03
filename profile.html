@@ -25,6 +25,8 @@
         .nav { display: flex; gap: 15px; align-items: center; }
         .nav a { text-decoration: none; color: var(--text-color); font-weight: 500; }
         .btn-primary-sm { background-color: var(--primary); color: white !important; padding: 8px 14px; border-radius: 8px; text-decoration: none; }
+        .btn-logout { background: transparent; border: 1px solid var(--border); color: var(--text-color); padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; }
+        .btn-logout:hover { border-color: #ef4444; color: #ef4444; }
 
         /* Profile Top Header */
         .profile-dashboard { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 25px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: var(--shadow); }
@@ -80,6 +82,7 @@
             <nav class="nav">
                 <a href="index.html">Басты бет</a>
                 <a href="create-ad.html" class="btn-primary-sm">+ Хабарландыру</a>
+                <button type="button" class="btn-logout" id="logoutBtn">Шығу</button>
             </nav>
         </div>
     </header>
@@ -90,9 +93,9 @@
             <div class="profile-user-info">
                 <div class="avatar-large">👨‍🎓</div>
                 <div>
-                    <h2>Айдос Нұрланов</h2>
-                    <p class="text-muted">Информатика мамандығы, 3-курс • METU</p>
-                    <span class="verified-badge">✓ @metu.edu.kz арқылы расталған</span>
+                    <h2 id="profileName">Айдос Нұрланов</h2>
+                    <p class="text-muted" id="profileMeta">Информатика мамандығы, 3-курс • METU</p>
+                    <span class="verified-badge" id="profileEmail">✓ @metu.edu.kz арқылы расталған</span>
                     <div class="rating-box">Рейтинг: ⭐⭐⭐⭐⭐ (5.0 / 12 пікір)</div>
                 </div>
             </div>
@@ -118,7 +121,7 @@
                 <h3>🪙 METU Campus Бонустары</h3>
                 <p>Маркетплейс арқылы жасалған әрбір сәтті сауда үшін cashback мен кампус ішілік ұпайлар жинаңыз.</p>
             </div>
-            <div class="coins-amount">1,250 Coins</div>
+            <div class="coins-amount" id="profileCoins">1,250 Coins</div>
         </div>
 
         <!-- Navigation Tabs -->
@@ -201,15 +204,11 @@
 
             tabButtons.forEach(button => {
                 button.addEventListener('click', () => {
-                    // Барлық батырмалардан active класын алып тастау
                     tabButtons.forEach(btn => btn.classList.remove('active'));
-                    // Барлық мазмұн панельдерін жасыру
                     tabPanes.forEach(pane => pane.classList.remove('active'));
 
-                    // Басылған батырмаға active класын қосу
                     button.classList.add('active');
 
-                    // Сәйкес келетін панельді ашу
                     const tabName = button.getAttribute('data-tab');
                     const targetPane = document.getElementById(tabName + 'Pane');
                     if(targetPane) {
@@ -219,5 +218,6 @@
             });
         });
     </script>
+    <script src="css/js/auth.js"></script>
 </body>
 </html>
